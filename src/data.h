@@ -61,6 +61,7 @@ struct meas_eqlt {
 	num *g00_u;
 	num *g00_d;
 	num *nn;
+	num *nund;
 	num *xx;
 	num *zz;
 	num *pair_sw, *pair_sw_r;

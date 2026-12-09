@@ -863,6 +863,7 @@ def create_1(
         f["meas_eqlt"]["g00_u"] = np.zeros(num_ij, dtype=dtype_num)
         f["meas_eqlt"]["g00_d"] = np.zeros(num_ij, dtype=dtype_num)
         f["meas_eqlt"]["nn"] = np.zeros(num_ij, dtype=dtype_num)
+        f["meas_eqlt"]["nund"] = np.zeros(num_ij, dtype=dtype_num)
         f["meas_eqlt"]["xx"] = np.zeros(
             num_ij, dtype=dtype_num
         )  # this is basically "exciton" correlation

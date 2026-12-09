@@ -101,6 +101,7 @@ void measure_eqlt(const struct params *const restrict p, const num phase,
       m->g00_d[r] += pre * gdij;
       const num x = delta * (guii + gdii) - (guji * guij + gdji * gdij);
       m->nn[r] += pre * ((2. - guii - gdii) * (2. - gujj - gdjj) + x);
+      m->nund[r] += pre * (1. - guii) * (1. - gdjj);
       m->xx[r] += 0.25 * pre * (delta * (guii + gdii) - (guji * gdij + gdji * guij));
       m->zz[r] += 0.25 * pre * ((gdii - guii) * (gdjj - gujj) + x);
       m->pair_sw[r] += pre * guij * gdij;

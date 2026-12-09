@@ -457,6 +457,7 @@ int sim_data_read_alloc(struct sim_data *sim) {
 	sim->m_eq.g00_u      = my_calloc(num_ij   * sizeof(num));
 	sim->m_eq.g00_d      = my_calloc(num_ij   * sizeof(num));
 	sim->m_eq.nn         = my_calloc(num_ij   * sizeof(num));
+	sim->m_eq.nund         = my_calloc(num_ij   * sizeof(num));
 	sim->m_eq.xx         = my_calloc(num_ij   * sizeof(num));
 	sim->m_eq.zz         = my_calloc(num_ij   * sizeof(num));
 	sim->m_eq.pair_sw    = my_calloc(num_ij   * sizeof(num));
@@ -597,6 +598,7 @@ int sim_data_read_alloc(struct sim_data *sim) {
 	my_read( , "/meas_eqlt/g00_u",       num_h5t, sim->m_eq.g00_u);
 	my_read( , "/meas_eqlt/g00_d",       num_h5t, sim->m_eq.g00_d);
 	my_read( , "/meas_eqlt/nn",          num_h5t, sim->m_eq.nn);
+	my_read( , "/meas_eqlt/nund",          num_h5t, sim->m_eq.nund);
 	my_read( , "/meas_eqlt/xx",          num_h5t, sim->m_eq.xx);
 	my_read( , "/meas_eqlt/zz",          num_h5t, sim->m_eq.zz);
 	my_read( , "/meas_eqlt/pair_sw",     num_h5t, sim->m_eq.pair_sw);
@@ -734,6 +736,7 @@ int sim_data_save(const struct sim_data *sim) {
 	my_write("/meas_eqlt/g00_u",      num_h5t,  sim->m_eq.g00_u);
 	my_write("/meas_eqlt/g00_d",      num_h5t,  sim->m_eq.g00_d);
 	my_write("/meas_eqlt/nn",         num_h5t,  sim->m_eq.nn);
+	my_write("/meas_eqlt/nund",         num_h5t,  sim->m_eq.nund);
 	my_write("/meas_eqlt/xx",         num_h5t,  sim->m_eq.xx);
 	my_write("/meas_eqlt/zz",         num_h5t,  sim->m_eq.zz);
 	my_write("/meas_eqlt/pair_sw",    num_h5t,  sim->m_eq.pair_sw);
@@ -923,6 +926,7 @@ void sim_data_free(const struct sim_data *sim) {
 	my_free(sim->m_eq.zz);
 	my_free(sim->m_eq.xx);
 	my_free(sim->m_eq.nn);
+	my_free(sim->m_eq.nund);
 	my_free(sim->m_eq.g00);
 	my_free(sim->m_eq.g00_u);
 	my_free(sim->m_eq.g00_d);
